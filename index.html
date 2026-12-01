@@ -390,7 +390,7 @@ input:focus, textarea:focus, select:focus{ outline:none; border-color:#CFE0B8; b
 
       <figure class="hero">
         <img src="assets/office.jpg" alt="또또의 비서실 일러스트">
-        <span class="hero-tag" id="heroTag">오늘도 함께해요</span>
+        <span class="hero-tag" id="heroTag"></span>
       </figure>
 
       <div class="pillbar">
@@ -681,20 +681,24 @@ input:focus, textarea:focus, select:focus{ outline:none; border-color:#CFE0B8; b
   }
 
   /* ================= fallback data (data.json 못 불러올 때) ================= */
+  function todayLabel(dt){
+    var d = dt || new Date();
+    var days = ['일','월','화','수','목','금','토'];
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
+  }
   var FALLBACK = {
     version: 1,
-    updatedAt: '2026-11-30T16:50:00+09:00',
-    updatedLabel: '11월 30일 오후 4시 50분 업데이트',
+    updatedAt: '',
+    updatedLabel: '방금 불러오는 중',
     greeting: '안녕! 나는 또또야. 오늘 챙겨줄 것들 한눈에 모아뒀어!',
     briefingNext: '내일 아침 8시 15분에 또 업데이트할게',
     briefing: {
       status: '정상',
-      title: '11월의 마지막 날이야',
-      headline: '2026년 11월 30일 월요일 · 내일부터 12월',
+      title: '오늘의 브리핑',
+      headline: todayLabel() + ' · 오늘도 좋은 하루',
       lines: [
-        '서울은 지금 14도, 맑고 구름 조금. 낮 최고 15도 · 아침 최저 4도로 일교차가 커요.',
-        '미세먼지는 보통, 초미세먼지는 좋음이에요. 창문 열어 환기하기 좋은 날!',
-        "오늘은 '안 쓰는 사이트 탈퇴 목록 정리'처럼 가벼운 일부터 시작해 보면 좋아요."
+        '최신 브리핑과 날씨를 불러오고 있어요.',
+        '오른쪽 위 새로고침 버튼을 누르면 언제든 최신 정보로 바꿀 수 있어요.'
       ]
     },
     weather: {
@@ -956,7 +960,7 @@ input:focus, textarea:focus, select:focus{ outline:none; border-color:#CFE0B8; b
     $('#credit2').innerHTML = credit;
 
     $('#updateNote').innerHTML = '<b>매일 아침 8:15</b>에 또또가 새로 채워줘요';
-    $('#heroTag').textContent = b.title || '오늘도 함께해요';
+    $('#heroTag').textContent = todayLabel();
   }
 
   /* ================= timer ================= */
@@ -1356,7 +1360,7 @@ input:focus, textarea:focus, select:focus{ outline:none; border-color:#CFE0B8; b
   setInterval(function(){
     // 자정을 넘기면 오늘 표시 갱신
     var today = ymd(new Date());
-    if (today !== bootToday){ bootToday = today; renderCalendar(); }
+    if (today !== bootToday){ bootToday = today; $('#heroTag').textContent = todayLabel(); renderCalendar(); }
   }, 60000);
 
   window.addEventListener('storage', function(e){
